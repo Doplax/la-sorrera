@@ -41,12 +41,12 @@ export default function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-zinc-950/85 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-base/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logotip */}
         <Link href="/" className="flex items-baseline gap-1.5" onClick={close}>
           <span className="display text-2xl leading-none text-white">La Sorrera</span>
-          <span className="display text-2xl leading-none text-amber-400">Bike Park</span>
+          <span className="display text-2xl leading-none text-brand">Bike Park</span>
         </Link>
 
         {/* Navegació d'escriptori */}
@@ -56,8 +56,8 @@ export default function Header() {
               <NavLink
                 href={item.href}
                 external={item.external}
-                className={`rounded-md px-3 py-2 text-sm font-semibold uppercase tracking-wide transition-colors hover:text-amber-400 ${
-                  isActive(item.href) ? "text-amber-400" : "text-zinc-200"
+                className={`rounded-md px-3 py-2 text-sm font-semibold uppercase tracking-wide transition-colors hover:text-brand ${
+                  isActive(item.href) ? "text-brand" : "text-strong"
                 }`}
               >
                 {item.label}
@@ -65,16 +65,16 @@ export default function Header() {
 
               {item.children && (
                 <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <div className="min-w-56 overflow-hidden rounded-xl border border-white/10 bg-zinc-900 py-2 shadow-2xl shadow-black/50">
+                  <div className="min-w-56 overflow-hidden rounded-xl border border-white/10 bg-surface py-2 shadow-2xl shadow-black/50">
                     {item.children.map((child) => (
                       <NavLink
                         key={child.label}
                         href={child.href}
                         external={child.external}
-                        className="block px-4 py-2.5 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-amber-400"
+                        className="block px-4 py-2.5 text-sm text-body transition-colors hover:bg-white/5 hover:text-brand"
                       >
                         {child.label}
-                        {child.external && <span aria-hidden className="ml-1 text-zinc-500">↗</span>}
+                        {child.external && <span aria-hidden className="ml-1 text-faint">↗</span>}
                       </NavLink>
                     ))}
                   </div>
@@ -87,7 +87,7 @@ export default function Header() {
             href={SITE.booking.forfaitCatalog}
             target="_blank"
             rel="noopener"
-            className="ml-3 rounded-full bg-amber-400 px-5 py-2 text-sm font-bold uppercase tracking-wide text-zinc-950 transition-colors hover:bg-amber-300"
+            className="ml-3 rounded-full bg-brand px-5 py-2 text-sm font-bold uppercase tracking-wide text-base transition-colors hover:bg-brand-hover"
           >
             Reserva ara
           </a>
@@ -96,7 +96,7 @@ export default function Header() {
         {/* Botó de menú mòbil */}
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-zinc-200 hover:text-amber-400 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-strong hover:text-brand lg:hidden"
           aria-label={open ? "Tanca el menú" : "Obre el menú"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -114,7 +114,7 @@ export default function Header() {
       {/* Menú mòbil */}
       {open && (
         <nav
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-zinc-950 lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-base lg:hidden"
           aria-label="Menú principal mòbil"
         >
           <div className="space-y-1 px-4 py-4">
@@ -125,7 +125,7 @@ export default function Header() {
                   external={item.external}
                   onClick={close}
                   className={`block rounded-md px-3 py-2.5 text-base font-semibold uppercase tracking-wide ${
-                    isActive(item.href) ? "text-amber-400" : "text-zinc-100"
+                    isActive(item.href) ? "text-brand" : "text-bright"
                   }`}
                 >
                   {item.label}
@@ -138,10 +138,10 @@ export default function Header() {
                         href={child.href}
                         external={child.external}
                         onClick={close}
-                        className="block rounded-md px-3 py-2 text-sm text-zinc-400 hover:text-amber-400"
+                        className="block rounded-md px-3 py-2 text-sm text-muted hover:text-brand"
                       >
                         {child.label}
-                        {child.external && <span aria-hidden className="ml-1 text-zinc-600">↗</span>}
+                        {child.external && <span aria-hidden className="ml-1 text-line">↗</span>}
                       </NavLink>
                     ))}
                   </div>
@@ -154,7 +154,7 @@ export default function Header() {
               target="_blank"
               rel="noopener"
               onClick={close}
-              className="mt-3 block rounded-full bg-amber-400 px-5 py-3 text-center text-base font-bold uppercase tracking-wide text-zinc-950"
+              className="mt-3 block rounded-full bg-brand px-5 py-3 text-center text-base font-bold uppercase tracking-wide text-base"
             >
               Reserva ara
             </a>

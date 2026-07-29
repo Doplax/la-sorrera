@@ -63,31 +63,31 @@ export default function EscolaInfantsPage() {
           {PROGRAMES.map((p) => (
             <div
               key={p.title}
-              className="flex flex-col rounded-2xl border border-white/10 bg-zinc-900 p-8"
+              className="flex flex-col rounded-2xl border border-white/10 bg-surface p-8"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="display text-2xl text-white">{p.title}</h2>
-                  <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-zinc-500">
+                  <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-faint">
                     {p.ages}
                   </p>
                 </div>
-                <p className="display rounded-full bg-amber-400 px-4 py-1 text-lg text-zinc-950">
+                <p className="display rounded-full bg-brand px-4 py-1 text-lg text-base">
                   {p.price}
                 </p>
               </div>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-400">{p.desc}</p>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{p.desc}</p>
               <div className="mt-5 space-y-1.5 border-t border-white/10 pt-4 text-sm">
-                <p className="text-zinc-300">
+                <p className="text-body">
                   <span className="font-semibold text-white">Horari:</span> {p.schedule}
                 </p>
-                {p.note && <p className="text-amber-400">{p.note}</p>}
+                {p.note && <p className="text-brand">{p.note}</p>}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl border border-white/10 bg-zinc-900 p-6 text-sm text-zinc-300">
+        <div className="mt-10 rounded-2xl border border-white/10 bg-surface p-6 text-sm text-body">
           <strong className="text-white">Temporada:</strong> setembre – juny ·{" "}
           <strong className="text-white">Grups reduïts</strong> i adaptats per
           nivell
@@ -97,11 +97,11 @@ export default function EscolaInfantsPage() {
           <CtaButton href={`mailto:${SITE.contact.email}?subject=Inscripció escola 5-18 anys`} external>
             Inscriu-t&apos;hi
           </CtaButton>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Consultes:{" "}
             <a
               href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`}
-              className="font-semibold text-amber-400 hover:underline"
+              className="font-semibold text-brand hover:underline"
             >
               {SITE.contact.phoneSchool}
             </a>

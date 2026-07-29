@@ -27,19 +27,19 @@ export default function SociPage() {
 
       <Section>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">Qui som</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Actualment tenim diferents grups, cadascun amb nivells concrets, de{" "}
-              <strong className="text-zinc-200">BTT, enduro i DH</strong>. A més,
+              <strong className="text-strong">BTT, enduro i DH</strong>. A més,
               formem part d&apos;un gran equip de competició de DH, promocionat
               per La Sorrera Bike Park, format per nens d&apos;11 a 17 anys.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">Filosofia</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               El Club BTT La Garriga neix per donar suport, tecnificació,
               experiència i vivències a tots els amants del ciclisme i de la
               muntanya, amb una atenció especial al món del descens i
@@ -48,9 +48,9 @@ export default function SociPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">Valors</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Promoure l&apos;esport de muntanya i el ciclisme, sobretot en les
               modalitats menys abundants com el descens i l&apos;enduro.
               Juntament amb La Sorrera Bike Park gaudim d&apos;un espai i una
@@ -59,9 +59,9 @@ export default function SociPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">Activitats</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Els socis del club poden gaudir d&apos;entrenaments, cursets,
               tecnificació amb professionals, stages amb personalitats
               internacionals i molt més. Sempre enfocats al món de la bicicleta
@@ -75,7 +75,7 @@ export default function SociPage() {
       <Section title="Tramitació llicència FCC-UCI" tinted>
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="leading-relaxed text-zinc-300">
+            <p className="leading-relaxed text-body">
               Vols competir a les carreres de la FCC i els seus clubs associats?
               Nosaltres et gestionem la llicència sense cap mena de problema i de
               forma ràpida:{" "}
@@ -92,13 +92,13 @@ export default function SociPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h3 className="display text-xl text-white">Junta directiva</h3>
             <ul className="mt-4 space-y-2.5">
               {JUNTA.map((m) => (
                 <li key={m.role} className="flex justify-between gap-4 text-sm">
-                  <span className="text-zinc-400">{m.role}</span>
-                  <span className="font-semibold text-zinc-200">{m.name}</span>
+                  <span className="text-muted">{m.role}</span>
+                  <span className="font-semibold text-strong">{m.name}</span>
                 </li>
               ))}
             </ul>

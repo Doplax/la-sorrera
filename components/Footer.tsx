@@ -27,15 +27,15 @@ const SOCIAL = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-zinc-950">
+    <footer className="border-t border-white/10 bg-base">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Marca */}
           <div>
             <p className="display text-3xl text-white">
-              La Sorrera <span className="text-amber-400">Bike Park</span>
+              La Sorrera <span className="text-brand">Bike Park</span>
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
               {SITE.tagline}. Circuits de descens, cursos i escola de BTT per a
               totes les edats a La Garriga.
             </p>
@@ -47,7 +47,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:border-amber-400 hover:text-amber-400"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted transition-colors hover:border-brand hover:text-brand"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
                     {s.icon}
@@ -60,23 +60,23 @@ export default function Footer() {
           {/* Contacte */}
           <div>
             <h2 className="display text-lg text-white">Contacte</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
-              <li className="font-semibold text-zinc-300">{SITE.contact.club}</li>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              <li className="font-semibold text-body">{SITE.contact.club}</li>
               <li>{SITE.contact.address}</li>
               <li>
-                <a href={`tel:${SITE.contact.phoneBikePark.replace(/\s/g, "")}`} className="hover:text-amber-400">
+                <a href={`tel:${SITE.contact.phoneBikePark.replace(/\s/g, "")}`} className="hover:text-brand">
                   {SITE.contact.phoneBikePark}
                 </a>{" "}
                 (bike park)
               </li>
               <li>
-                <a href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`} className="hover:text-amber-400">
+                <a href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`} className="hover:text-brand">
                   {SITE.contact.phoneSchool}
                 </a>{" "}
                 (escola i cursos)
               </li>
               <li>
-                <a href={`mailto:${SITE.contact.email}`} className="break-all hover:text-amber-400">
+                <a href={`mailto:${SITE.contact.email}`} className="break-all hover:text-brand">
                   {SITE.contact.email}
                 </a>
               </li>
@@ -86,16 +86,16 @@ export default function Footer() {
           {/* Enllaços */}
           <div>
             <h2 className="display text-lg text-white">Enllaços</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm text-zinc-400">
+            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm text-muted">
               {NAV.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className="hover:text-amber-400">
+                  <Link href={item.href} className="hover:text-brand">
                     {item.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/avis-legal" className="hover:text-amber-400">
+                <Link href="/avis-legal" className="hover:text-brand">
                   Avís legal
                 </Link>
               </li>
@@ -103,7 +103,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-faint sm:flex-row">
           <p>
             © {new Date().getFullYear()} {SITE.contact.club} — {SITE.name}
           </p>

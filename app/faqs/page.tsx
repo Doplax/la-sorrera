@@ -89,33 +89,33 @@ export default function FaqsPage() {
           {FAQS.map((f) => (
             <details
               key={f.q}
-              className="group rounded-2xl border border-white/10 bg-zinc-900 open:border-amber-400/40"
+              className="group rounded-2xl border border-white/10 bg-surface open:border-brand/40"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-zinc-100 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-bright [&::-webkit-details-marker]:hidden">
                 {f.q}
                 <span
                   aria-hidden
-                  className="text-amber-400 transition-transform group-open:rotate-45"
+                  className="text-brand transition-transform group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-sm leading-relaxed text-zinc-400">{f.a}</p>
+              <p className="px-5 pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
             </details>
           ))}
         </div>
 
-        <p className="mx-auto mt-10 max-w-3xl text-sm text-zinc-400">
+        <p className="mx-auto mt-10 max-w-3xl text-sm text-muted">
           No trobes la resposta? Consulta la{" "}
-          <Link href="/bike-park/normes" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+          <Link href="/bike-park/normes" className="font-semibold text-brand underline-offset-4 hover:underline">
             normativa
           </Link>
           , la{" "}
-          <Link href="/bike-park/documentacio" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+          <Link href="/bike-park/documentacio" className="font-semibold text-brand underline-offset-4 hover:underline">
             documentació
           </Link>{" "}
           o{" "}
-          <Link href="/contacte" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+          <Link href="/contacte" className="font-semibold text-brand underline-offset-4 hover:underline">
             contacta amb nosaltres
           </Link>
           .

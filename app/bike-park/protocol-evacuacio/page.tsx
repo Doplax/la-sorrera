@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 const NIVELLS = [
   {
     level: "Risc alt",
-    color: "border-red-500/40 bg-red-500/5",
-    accent: "text-red-400",
+    color: "border-danger/40 bg-danger/5",
+    accent: "text-danger-soft",
     items: [
       "Pèrdues de coneixement",
       "Trastorn sobtat del comportament (agressivitat, alteració psicomotriu, atacs d'epilèpsia, convulsions…)",
@@ -24,8 +24,8 @@ const NIVELLS = [
   },
   {
     level: "Risc mitjà",
-    color: "border-amber-400/40 bg-amber-400/5",
-    accent: "text-amber-400",
+    color: "border-brand/40 bg-brand/5",
+    accent: "text-brand",
     items: [
       "Traumatismes greus i/o fractures – luxacions (dolor intens, deformitat evident)",
       "Lesions severes dels teixits tous (grans talls, cremades importants…)",
@@ -35,8 +35,8 @@ const NIVELLS = [
   },
   {
     level: "Risc baix",
-    color: "border-emerald-500/40 bg-emerald-500/5",
-    accent: "text-emerald-400",
+    color: "border-safe/40 bg-safe/5",
+    accent: "text-safe-soft",
     items: [
       "Febre, dolor abdominal o mal de cap, diarrees i/o vòmits",
       "Traumatismes lleus (cops) i lesions lleus dels teixits tous (ferides, picades, talls…)",
@@ -58,21 +58,21 @@ export default function ProtocolPage() {
       <Section>
         {/* Telèfons d'emergència */}
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="rounded-2xl border border-red-500/40 bg-red-500/5 p-8 text-center">
-            <p className="display text-6xl text-red-400">112</p>
+          <div className="rounded-2xl border border-danger/40 bg-danger/5 p-8 text-center">
+            <p className="display text-6xl text-danger-soft">112</p>
             <p className="mt-2 font-bold uppercase tracking-wide text-white">
               Emergència mèdica
             </p>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               La vida del ciclista està en perill
             </p>
           </div>
-          <div className="rounded-2xl border border-amber-400/40 bg-amber-400/5 p-8 text-center">
-            <p className="display text-6xl text-amber-400">061</p>
+          <div className="rounded-2xl border border-brand/40 bg-brand/5 p-8 text-center">
+            <p className="display text-6xl text-brand">061</p>
             <p className="mt-2 font-bold uppercase tracking-wide text-white">
               Urgència mèdica
             </p>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               No necessita assistència immediata
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function ProtocolPage() {
           {NIVELLS.map((n) => (
             <div key={n.level} className={`rounded-2xl border p-8 ${n.color}`}>
               <h2 className={`display text-2xl ${n.accent}`}>{n.level}</h2>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-300">
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-body">
                 {n.items.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span aria-hidden className={`mt-1 ${n.accent}`}>•</span>
@@ -90,7 +90,7 @@ export default function ProtocolPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-zinc-300">
+              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-body">
                 <strong className="text-white">Com actuar:</strong> {n.action}
               </p>
             </div>
@@ -100,25 +100,25 @@ export default function ProtocolPage() {
 
       <Section title="Punts de referència" tinted>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-6">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <h3 className="display text-xl text-white">Camp Base</h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               Zona de recollida dels forfaits — C/ Maduixers s/n, 08530 La
               Garriga.
             </p>
             <a
               href={`tel:${SITE.contact.phoneBikePark.replace(/\s/g, "")}`}
-              className="mt-3 inline-block font-bold text-amber-400 hover:underline"
+              className="mt-3 inline-block font-bold text-brand hover:underline"
             >
               {SITE.contact.phoneBikePark}
             </a>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-6">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <h3 className="display text-xl text-white">Centre mèdic més pròxim</h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               Hospital de Granollers — C/ Francesc Ribas s/n, 08402 Granollers.
             </p>
-            <a href="tel:+34938425000" className="mt-3 inline-block font-bold text-amber-400 hover:underline">
+            <a href="tel:+34938425000" className="mt-3 inline-block font-bold text-brand hover:underline">
               +34 938 42 50 00
             </a>
           </div>

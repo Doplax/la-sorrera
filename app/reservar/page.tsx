@@ -40,10 +40,10 @@ export default function ReservarPage() {
           {OPTIONS.map((o) => (
             <div
               key={o.title}
-              className="flex flex-col rounded-2xl border border-white/10 bg-zinc-900 p-8"
+              className="flex flex-col rounded-2xl border border-white/10 bg-surface p-8"
             >
               <h2 className="display text-3xl text-white">{o.title}</h2>
-              <p className="mt-3 flex-1 leading-relaxed text-zinc-400">{o.desc}</p>
+              <p className="mt-3 flex-1 leading-relaxed text-muted">{o.desc}</p>
               <div className="mt-6">
                 <CtaButton href={o.href} external>
                   Reservar
@@ -53,15 +53,15 @@ export default function ReservarPage() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl border border-amber-400/30 bg-amber-400/5 p-6 text-sm leading-relaxed text-zinc-300">
+        <div className="mt-10 rounded-2xl border border-brand/30 bg-brand/5 p-6 text-sm leading-relaxed text-body">
           <p>
-            <strong className="text-amber-400">Important:</strong> abans de la
+            <strong className="text-brand">Important:</strong> abans de la
             teva primera visita, revisa la{" "}
-            <a href="/bike-park/documentacio" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+            <a href="/bike-park/documentacio" className="font-semibold text-brand underline-offset-4 hover:underline">
               documentació necessària
             </a>{" "}
             i les{" "}
-            <a href="/bike-park/normes" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+            <a href="/bike-park/normes" className="font-semibold text-brand underline-offset-4 hover:underline">
               normes del bike park
             </a>
             . La reserva es tramita a la plataforma de pagament segura del club.

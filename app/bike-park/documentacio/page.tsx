@@ -41,27 +41,27 @@ export default function DocumentacioPage() {
               href={d.href}
               target="_blank"
               rel="noopener"
-              className="group flex flex-col rounded-2xl border border-white/10 bg-zinc-900 p-8 transition-all hover:-translate-y-1 hover:border-amber-400/50"
+              className="group flex flex-col rounded-2xl border border-white/10 bg-surface p-8 transition-all hover:-translate-y-1 hover:border-brand/50"
             >
               <span aria-hidden className="mb-4 text-4xl">📄</span>
-              <h2 className="display text-2xl text-white group-hover:text-amber-400">
+              <h2 className="display text-2xl text-white group-hover:text-brand">
                 {d.title}
               </h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{d.desc}</p>
-              <span className="mt-5 text-sm font-bold uppercase tracking-wide text-amber-400">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{d.desc}</p>
+              <span className="mt-5 text-sm font-bold uppercase tracking-wide text-brand">
                 {d.cta} ↓
               </span>
             </a>
           ))}
         </div>
 
-        <p className="mt-10 text-sm text-zinc-400">
+        <p className="mt-10 text-sm text-muted">
           Consulta també l&apos;
-          <Link href="/avis-legal" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+          <Link href="/avis-legal" className="font-semibold text-brand underline-offset-4 hover:underline">
             avís legal
           </Link>{" "}
           i les{" "}
-          <Link href="/bike-park/normes" className="font-semibold text-amber-400 underline-offset-4 hover:underline">
+          <Link href="/bike-park/normes" className="font-semibold text-brand underline-offset-4 hover:underline">
             normes del bike park
           </Link>
           .

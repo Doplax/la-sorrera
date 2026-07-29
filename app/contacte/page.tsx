@@ -39,13 +39,13 @@ export default function ContactePage() {
       <Section title="Horaris">
         <div className="grid gap-5 sm:grid-cols-3">
           {HORARIS.map((h) => (
-            <div key={h.title} className="rounded-2xl border border-white/10 bg-zinc-900 p-6">
+            <div key={h.title} className="rounded-2xl border border-white/10 bg-surface p-6">
               <h3 className="display text-xl text-white">{h.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{h.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{h.text}</p>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-6 text-sm leading-relaxed text-muted">
           Els dies d&apos;entre setmana, per iniciar els remuntadors és necessari
           un grup mínim de 6 riders. Obertura de places per al cap de setmana
           cada dimarts a les 9.30 h.
@@ -55,28 +55,28 @@ export default function ContactePage() {
       <Section title="On trobar-nos" tinted>
         <div className="grid gap-5 lg:grid-cols-3">
           {BLOCS.map((b) => (
-            <div key={b.title} className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+            <div key={b.title} className="rounded-2xl border border-white/10 bg-surface p-8">
               <h3 className="display text-2xl text-white">{b.title}</h3>
-              <p className="mt-2 text-sm text-zinc-400">{b.desc}</p>
+              <p className="mt-2 text-sm text-muted">{b.desc}</p>
               <a
                 href={`tel:${b.phone.replace(/\s/g, "")}`}
-                className="mt-4 block text-lg font-bold text-amber-400 hover:underline"
+                className="mt-4 block text-lg font-bold text-brand hover:underline"
               >
                 {b.phone}
               </a>
               <a
                 href={`mailto:${SITE.contact.email}`}
-                className="mt-1 block break-all text-sm text-zinc-300 hover:text-amber-400"
+                className="mt-1 block break-all text-sm text-body hover:text-brand"
               >
                 {SITE.contact.email}
               </a>
-              <p className="mt-3 text-sm text-zinc-400">{SITE.contact.address}</p>
+              <p className="mt-3 text-sm text-muted">{SITE.contact.address}</p>
             </div>
           ))}
 
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h3 className="display text-2xl text-white">Esdeveniments i empreses</h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               Si vols realitzar un esdeveniment o ets una empresa i vols llogar
               un espai a La Sorrera Bike Park, envia&apos;ns un e-mail
               indicant-nos: nom i cognom de la persona de contacte, nom de

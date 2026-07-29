@@ -26,7 +26,7 @@ export default function BikeParkPage() {
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-          <div className="space-y-4 leading-relaxed text-zinc-300">
+          <div className="space-y-4 leading-relaxed text-body">
             <p>
               La Sorrera Bike Park neix el 2016 per convertir-se en una àrea de
               referència en les modalitats de <strong className="text-white">downhill</strong> i{" "}
@@ -54,7 +54,7 @@ export default function BikeParkPage() {
               disposem de servei de remuntador amb vehicles adaptats que circulen
               per la carretera fins al punt alt del bike park.
             </p>
-            <p className="display text-2xl text-amber-400">
+            <p className="display text-2xl text-brand">
               La Sorrera Bike Park, l&apos;espai que estaves esperant!
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
@@ -71,10 +71,10 @@ export default function BikeParkPage() {
             {STATS.map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl border border-white/10 bg-zinc-900 p-6 text-center"
+                className="rounded-2xl border border-white/10 bg-surface p-6 text-center"
               >
-                <p className="display text-4xl text-amber-400">{s.value}</p>
-                <p className="mt-1 text-sm uppercase tracking-wide text-zinc-400">
+                <p className="display text-4xl text-brand">{s.value}</p>
+                <p className="mt-1 text-sm uppercase tracking-wide text-muted">
                   {s.label}
                 </p>
               </div>

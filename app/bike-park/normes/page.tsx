@@ -76,12 +76,12 @@ export default function NormesPage() {
       <Section>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {NORMES.map((n, i) => (
-            <div key={n.title} className="rounded-2xl border border-white/10 bg-zinc-900 p-6">
-              <p className="display text-sm text-amber-400">
+            <div key={n.title} className="rounded-2xl border border-white/10 bg-surface p-6">
+              <p className="display text-sm text-brand">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h2 className="display mt-1 text-xl text-white">{n.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{n.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{n.text}</p>
             </div>
           ))}
         </div>
@@ -90,16 +90,16 @@ export default function NormesPage() {
       <Section title="Conservació de l'entorn i bones pràctiques" tinted>
         <ul className="grid gap-3 sm:grid-cols-2">
           {ENTORN.map((e) => (
-            <li key={e} className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300">
-              <span aria-hidden className="mt-0.5 text-amber-400">✔</span>
+            <li key={e} className="flex items-start gap-3 text-sm leading-relaxed text-body">
+              <span aria-hidden className="mt-0.5 text-brand">✔</span>
               {e}
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 rounded-2xl border border-red-500/30 bg-red-500/5 p-6 text-sm leading-relaxed text-zinc-300">
+        <div className="mt-10 rounded-2xl border border-danger/30 bg-danger/5 p-6 text-sm leading-relaxed text-body">
           <p>
-            <strong className="text-red-400">Atenció:</strong> la infracció
+            <strong className="text-danger-soft">Atenció:</strong> la infracció
             d&apos;alguna de les normes de conducta i comportament del bike park
             suposa la pèrdua del forfait, l&apos;expulsió de les instal·lacions de
             La Sorrera i la interposició de les pertinents accions legals que se&apos;n

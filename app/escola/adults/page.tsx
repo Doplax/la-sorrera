@@ -58,22 +58,22 @@ export default function EscolaAdultsPage() {
           {GRUPS.map((g) => (
             <div
               key={g.title}
-              className="flex flex-col rounded-2xl border border-white/10 bg-zinc-900 p-8"
+              className="flex flex-col rounded-2xl border border-white/10 bg-surface p-8"
             >
               {g.highlight && (
-                <p className="mb-3 self-start rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-400">
+                <p className="mb-3 self-start rounded-full bg-brand/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand">
                   {g.highlight}
                 </p>
               )}
               <h2 className="display text-2xl text-white">{g.title}</h2>
-              <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-zinc-500">
+              <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-faint">
                 {g.day}
               </p>
-              <p className="display mt-4 text-3xl text-amber-400">{g.price}</p>
-              <ul className="mt-5 flex-1 space-y-2.5 border-t border-white/10 pt-5 text-sm leading-relaxed text-zinc-400">
+              <p className="display mt-4 text-3xl text-brand">{g.price}</p>
+              <ul className="mt-5 flex-1 space-y-2.5 border-t border-white/10 pt-5 text-sm leading-relaxed text-muted">
                 {g.items.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span aria-hidden className="mt-0.5 text-amber-400">•</span>
+                    <span aria-hidden className="mt-0.5 text-brand">•</span>
                     {item}
                   </li>
                 ))}
@@ -86,11 +86,11 @@ export default function EscolaAdultsPage() {
           <CtaButton href={`mailto:${SITE.contact.email}?subject=Inscripció escola adults`} external>
             Inscriu-t&apos;hi
           </CtaButton>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Consultes:{" "}
             <a
               href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`}
-              className="font-semibold text-amber-400 hover:underline"
+              className="font-semibold text-brand hover:underline"
             >
               {SITE.contact.phoneSchool}
             </a>

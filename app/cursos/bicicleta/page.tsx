@@ -80,12 +80,12 @@ export default function CursosBicicletaPage() {
           >
             Reserva el teu curs
           </CtaButton>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Indica&apos;ns nom, edat, nivell, tipus de bicicleta i horari
             preferent. Consultes:{" "}
             <a
               href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`}
-              className="font-semibold text-amber-400 hover:underline"
+              className="font-semibold text-brand hover:underline"
             >
               {SITE.contact.phoneSchool}
             </a>

@@ -28,13 +28,13 @@ export default function CursosPage() {
                 {DISCIPLINES.map((d) => (
                   <span
                     key={d}
-                    className="rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-amber-400"
+                    className="rounded-full border border-brand/40 bg-brand/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-brand"
                   >
                     {d}
                   </span>
                 ))}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-4 text-sm leading-relaxed text-muted">
                 Cada sessió està pensada perquè notis millores des del primer
                 dia.
               </p>
@@ -42,7 +42,7 @@ export default function CursosPage() {
 
             <div>
               <h2 className="display text-2xl text-white">Instructors certificats</h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 Formació personalitzada amb monitors titulats, en grups reduïts i
                 adaptats al teu nivell.
               </p>
@@ -50,7 +50,7 @@ export default function CursosPage() {
 
             <div>
               <h2 className="display text-2xl text-white">Horaris i funcionament</h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 Les classes es realitzen de dilluns a diumenge, entre les 9.00 i
                 les 17.00 h.
               </p>
@@ -58,7 +58,7 @@ export default function CursosPage() {
 
             <div>
               <h2 className="display text-2xl text-white">Un entorn ideal per progressar</h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 La Sorrera Bike Park, situada a La Garriga (Vallès Oriental),
                 ofereix circuits per a tots els nivells.
               </p>
@@ -81,11 +81,11 @@ export default function CursosPage() {
           <CtaButton href={`mailto:${SITE.contact.email}?subject=Reserva curs`} external>
             Reserva el teu curs
           </CtaButton>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Per a més informació o consultes:{" "}
             <a
               href={`tel:${SITE.contact.phoneSchool.replace(/\s/g, "")}`}
-              className="font-semibold text-amber-400 hover:underline"
+              className="font-semibold text-brand hover:underline"
             >
               {SITE.contact.phoneSchool}
             </a>

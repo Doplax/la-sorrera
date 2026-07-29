@@ -18,16 +18,16 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-zinc-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-base via-base/60 to-base/30" />
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pt-24 pb-16 sm:px-6 lg:px-8">
-          <p className="display text-2xl text-amber-400 sm:text-3xl">
+          <p className="display text-2xl text-brand sm:text-3xl">
             {SITE.season.label}
           </p>
           <h1 className="display mt-2 text-7xl leading-[0.9] text-white sm:text-9xl">
             Obert
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-zinc-300 sm:text-xl">
+          <p className="mt-4 max-w-xl text-lg text-body sm:text-xl">
             Del <strong className="text-white">{SITE.season.open}</strong> al{" "}
             <strong className="text-white">{SITE.season.close}</strong>. Circuits
             de descens per a tots els nivells a La Garriga.
@@ -68,7 +68,7 @@ export default function HomePage() {
             <h2 className="display text-3xl text-white sm:text-4xl">
               L&apos;espai que estaves esperant
             </h2>
-            <p className="mt-4 leading-relaxed text-zinc-400">
+            <p className="mt-4 leading-relaxed text-muted">
               La Sorrera Bike Park neix el 2016 per convertir-se en una àrea de
               referència en les modalitats de downhill i enduro. Situat a La
               Garriga (Vallès Oriental), a només 30 minuts de Barcelona i a 1 km
@@ -91,10 +91,10 @@ export default function HomePage() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="rounded-2xl border border-white/10 bg-zinc-900 p-6 text-center"
+                className="rounded-2xl border border-white/10 bg-surface p-6 text-center"
               >
-                <p className="display text-4xl text-amber-400">{s.value}</p>
-                <p className="mt-1 text-sm uppercase tracking-wide text-zinc-400">
+                <p className="display text-4xl text-brand">{s.value}</p>
+                <p className="mt-1 text-sm uppercase tracking-wide text-muted">
                   {s.label}
                 </p>
               </div>
@@ -106,9 +106,9 @@ export default function HomePage() {
       {/* Lloguer + soci */}
       <Section>
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-3xl text-white">Lloguer de material</h2>
-            <p className="mt-3 leading-relaxed text-zinc-400">
+            <p className="mt-3 leading-relaxed text-muted">
               No tens bici de descens o et falta protecció? Lloga el material
               directament al bike park i vine només amb ganes de baixar.
             </p>
@@ -118,9 +118,9 @@ export default function HomePage() {
               </CtaButton>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-3xl text-white">Fes-te soci</h2>
-            <p className="mt-3 leading-relaxed text-zinc-400">
+            <p className="mt-3 leading-relaxed text-muted">
               Fes-te soci de La Sorrera a través del {SITE.contact.club} i gaudeix
               d&apos;avantatges al bike park durant tota la temporada.
             </p>
@@ -135,7 +135,7 @@ export default function HomePage() {
 
       {/* Xarxes socials */}
       <Section title="Xarxes socials">
-        <p className="-mt-4 mb-8 max-w-2xl text-zinc-400">
+        <p className="-mt-4 mb-8 max-w-2xl text-muted">
           Segueix-nos per estar al dia de novetats, esdeveniments i l&apos;estat de
           les pistes.
         </p>
@@ -150,12 +150,12 @@ export default function HomePage() {
               href={s.href}
               target="_blank"
               rel="noopener"
-              className="group rounded-2xl border border-white/10 bg-zinc-900 p-6 transition-all hover:-translate-y-1 hover:border-amber-400/50"
+              className="group rounded-2xl border border-white/10 bg-surface p-6 transition-all hover:-translate-y-1 hover:border-brand/50"
             >
-              <p className="display text-2xl text-white group-hover:text-amber-400">
+              <p className="display text-2xl text-white group-hover:text-brand">
                 {s.label}
               </p>
-              <p className="mt-1 text-sm text-zinc-400">{s.handle}</p>
+              <p className="mt-1 text-sm text-muted">{s.handle}</p>
             </a>
           ))}
         </div>

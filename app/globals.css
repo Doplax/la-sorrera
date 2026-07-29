@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Tokens de disseny — única font de veritat del color del lloc.
+   Els valors són els de la paleta zinc/amber de Tailwind 4, fixats aquí perquè
+   cap component faci servir literals de color. Per recolorir el lloc sencer
+   només cal tocar aquest bloc.
+--------------------------------------------------------------------------- */
 @theme inline {
   --font-sans: var(--font-barlow), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-barlow-condensed), var(--font-barlow), system-ui, sans-serif;
+}
+
+@theme {
+  /* Superfícies */
+  --color-base: oklch(14.1% 0.005 285.823); /* fons de pàgina */
+  --color-surface: oklch(21% 0.006 285.885); /* targetes, hero, footer */
+
+  /* Text, de més tènue a més destacat */
+  --color-line: oklch(44.2% 0.017 285.786);
+  --color-faint: oklch(55.2% 0.016 285.938);
+  --color-muted: oklch(70.5% 0.015 286.067); /* text secundari */
+  --color-body: oklch(87.1% 0.006 286.286); /* text corrent */
+  --color-strong: oklch(92% 0.004 286.32);
+  --color-bright: oklch(96.7% 0.001 286.375);
+
+  /* Marca */
+  --color-brand: oklch(82.8% 0.189 84.429);
+  --color-brand-hover: oklch(87.9% 0.169 91.605);
+
+  /* Semàntics — només per a nivells de risc i seguretat */
+  --color-danger: oklch(63.7% 0.237 25.331);
+  --color-danger-soft: oklch(70.4% 0.191 22.216);
+  --color-safe: oklch(69.6% 0.17 162.48);
+  --color-safe-soft: oklch(76.5% 0.177 163.223);
 }
 
 :root {
@@ -14,11 +44,11 @@ html {
 }
 
 body {
-  @apply bg-zinc-950 text-zinc-300 antialiased;
+  @apply bg-base text-body antialiased;
 }
 
 ::selection {
-  @apply bg-amber-400 text-zinc-950;
+  @apply bg-brand text-base;
 }
 
 /* Títols de secció amb estil condensat */

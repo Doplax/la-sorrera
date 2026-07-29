@@ -12,7 +12,7 @@ export default function AvisLegalPage() {
       <PageHero title="Avís legal" />
 
       <Section>
-        <div className="prose-invert mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-zinc-400">
+        <div className="prose-invert mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-muted">
           <div>
             <h2 className="display text-xl text-white">Titularitat</h2>
             <p className="mt-3">
@@ -74,7 +74,7 @@ export default function AvisLegalPage() {
               informàtics dels usuaris.
             </p>
             <p className="mt-3">
-              <strong className="text-zinc-200">Condicions bike park:</strong> La
+              <strong className="text-strong">Condicions bike park:</strong> La
               Sorrera Bike Park no es fa responsable de qualsevol accident que
               sigui derivat d&apos;un ús inadequat, una acció temerària o de
               trobar-se sota els efectes de l&apos;alcohol o de substàncies

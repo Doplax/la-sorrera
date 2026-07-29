@@ -10,20 +10,20 @@ export function PageHero({
   eyebrow?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-zinc-900 pt-16">
+    <section className="relative overflow-hidden border-b border-white/10 bg-surface pt-16">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand/10 blur-3xl"
       />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         {eyebrow && (
-          <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-amber-400">
+          <p className="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-brand">
             {eyebrow}
           </p>
         )}
         <h1 className="display text-4xl text-white sm:text-6xl">{title}</h1>
         {subtitle && (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             {subtitle}
           </p>
         )}
@@ -42,7 +42,7 @@ export function Section({
   tinted?: boolean;
 }) {
   return (
-    <section className={tinted ? "bg-zinc-900/60" : undefined}>
+    <section className={tinted ? "bg-surface/60" : undefined}>
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         {title && <h2 className="display mb-8 text-3xl text-white sm:text-4xl">{title}</h2>}
         {children}
@@ -64,8 +64,8 @@ export function CtaButton({
 }) {
   const cls =
     variant === "primary"
-      ? "inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3 text-sm font-bold uppercase tracking-wide text-zinc-950 transition-colors hover:bg-amber-300"
-      : "inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-amber-400 hover:text-amber-400";
+      ? "inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-bold uppercase tracking-wide text-base transition-colors hover:bg-brand-hover"
+      : "inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-brand hover:text-brand";
 
   if (external) {
     return (
@@ -93,13 +93,13 @@ export function InfoCard({
   children?: React.ReactNode;
 }) {
   const body = (
-    <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-zinc-900 p-6 transition-all hover:-translate-y-1 hover:border-amber-400/50 hover:shadow-xl hover:shadow-amber-400/5">
-      <h3 className="display text-2xl text-white transition-colors group-hover:text-amber-400">
+    <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-surface p-6 transition-all hover:-translate-y-1 hover:border-brand/50 hover:shadow-xl hover:shadow-brand/5">
+      <h3 className="display text-2xl text-white transition-colors group-hover:text-brand">
         {title}
       </h3>
-      {children && <div className="mt-3 text-sm leading-relaxed text-zinc-400">{children}</div>}
+      {children && <div className="mt-3 text-sm leading-relaxed text-muted">{children}</div>}
       {href && (
-        <span className="mt-auto pt-4 text-sm font-bold uppercase tracking-wide text-amber-400">
+        <span className="mt-auto pt-4 text-sm font-bold uppercase tracking-wide text-brand">
           {external ? "Reservar ↗" : "Més informació →"}
         </span>
       )}

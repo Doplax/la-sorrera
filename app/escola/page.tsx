@@ -37,15 +37,15 @@ export default function EscolaPage() {
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">El nostre estil</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Tracte familiar i de confiança, no només una relació de servei.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-zinc-900 p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-8">
             <h2 className="display text-2xl text-white">Per què triar La Sorrera?</h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Descobreixes el teu màxim potencial sobre la bici, amb activitats
               pensades per gaudir i aprendre alhora. No esperis més! Vine a
               provar una classe i comprova que no t&apos;ho voldràs perdre!
