@@ -33,6 +33,25 @@ color: fan servir tokens semàntics.
 
 Per recolorir el lloc sencer només cal canviar aquest bloc.
 
+## Imatges de producte
+
+Les targetes de forfait, lloguer, cursos i escola tenen foto. Les imatges es
+resolen contra l'API pública de [Wikimedia Commons](https://commons.wikimedia.org)
+**en temps de build**, no en execució: `next build` consulta l'API i incrusta les
+URL a l'HTML, així que el lloc exportat no depèn de Commons per funcionar. Si
+l'API no respon, el build continua i la targeta es dibuixa sense foto.
+
+Cada slot de [`lib/media.ts`](lib/media.ts) apunta a un **fitxer concret** triat a
+mà, no a una cerca: una cerca podria retornar una foto diferent —o inadequada— en
+qualsevol build. De l'API n'obtenim URL, dimensions, autoria i llicència; els
+crèdits es mostren al peu de cada pàgina perquè les llicències CC BY i CC BY-SA
+ho exigeixen.
+
+> **Són imatges de banc, provisionals.** Substitueix els fitxers del mapa
+> `COMMONS_FILE` quan hi hagi fotos pròpies del club. Dos slots són fluixos: no
+> hi ha cap foto decent d'e-MTB a Commons (`cursEbike` fa servir una de trail) i
+> la d'`escolaInfants` és d'una cavalcada al Canadà.
+
 ## Desplegament
 
 Cada push a `main` publica a GitHub Pages via
