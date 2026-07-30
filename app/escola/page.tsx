@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { InfoCard, PageHero, Section } from "@/components/ui";
+import { PageHero, Section } from "@/components/ui";
+import { ImageCredits, ProductCard, type Product } from "@/components/ProductCard";
+import { getCredits, getMedia, type ProductSlot } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Escola MTB La Sorrera",
@@ -15,7 +17,29 @@ const GALLERY = [
   "https://site-824874.mozfiles.com/files/824874/gallery2/80532124/600/PHOTO-2023-06-17-13-39-55-f8650857.webp",
 ];
 
-export default function EscolaPage() {
+const PROGRAMS: Array<Product & { slot: ProductSlot }> = [
+  {
+    slot: "escolaInfants",
+    badge: "Escola",
+    title: "Escola 5–18 anys",
+    desc: "Aprenentatge segur i divertit, desenvolupament de tècnica, equilibri i control. Grups reduïts i instructors certificats.",
+    meta: "De 5 a 18 anys",
+    href: "/escola/infants-i-joves",
+  },
+  {
+    slot: "escolaAdults",
+    badge: "Escola",
+    title: "Escola adults",
+    desc: "A partir de 16 anys. Classes adaptades a tots els nivells, amb millora de tècnica i confiança en circuits i trails.",
+    meta: "A partir de 16 anys",
+    href: "/escola/adults",
+  },
+];
+
+export default async function EscolaPage() {
+  const media = await Promise.all(PROGRAMS.map((p) => getMedia(p.slot)));
+  const credits = await getCredits(PROGRAMS.map((p) => p.slot));
+
   return (
     <>
       <PageHero
@@ -26,14 +50,9 @@ export default function EscolaPage() {
 
       <Section>
         <div className="grid gap-5 sm:grid-cols-2">
-          <InfoCard title="Escola 5–18 anys" href="/escola/infants-i-joves">
-            Aprenentatge segur i divertit, desenvolupament de tècnica, equilibri
-            i control. Grups reduïts i instructors certificats.
-          </InfoCard>
-          <InfoCard title="Escola adults" href="/escola/adults">
-            A partir de 16 anys. Classes adaptades a tots els nivells, amb
-            millora de tècnica i confiança en circuits i trails.
-          </InfoCard>
+          {PROGRAMS.map((p, i) => (
+            <ProductCard key={p.title} product={p} media={media[i]} priority={i === 0} />
+          ))}
         </div>
 
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -52,6 +71,8 @@ export default function EscolaPage() {
             </p>
           </div>
         </div>
+
+        <ImageCredits media={credits} />
       </Section>
 
       <Section title="Zona de tecnificació i pumptrack" tinted>

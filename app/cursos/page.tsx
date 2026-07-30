@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { CtaButton, InfoCard, PageHero, Section } from "@/components/ui";
+import { CtaButton, PageHero, Section } from "@/components/ui";
+import { ImageCredits, ProductCard, type Product } from "@/components/ProductCard";
+import { getCredits, getMedia, type ProductSlot } from "@/lib/media";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +12,31 @@ export const metadata: Metadata = {
 
 const DISCIPLINES = ["Descens", "Enduro", "E-Bike", "XC", "Pumptrack"];
 
-export default function CursosPage() {
+const COURSES: Array<Product & { slot: ProductSlot }> = [
+  {
+    slot: "cursBici",
+    badge: "Curs",
+    title: "Cursos de bicicleta",
+    desc: "Classes de tècnica de DH, enduro, XC i ciclocròs-gravel. Consulta les tarifes 2026 i els packs de classes.",
+    meta: "Individual, en grup o per packs",
+    href: "/cursos/bicicleta",
+    cta: "Veure tarifes →",
+  },
+  {
+    slot: "cursEbike",
+    badge: "Curs",
+    title: "Cursos d'e-bike",
+    desc: "Treu el màxim partit de la teva e-bike amb seguretat. Tarifes 2026 i packs específics per a bicicleta elèctrica.",
+    meta: "Específic per a bici elèctrica",
+    href: "/cursos/e-bike",
+    cta: "Veure tarifes →",
+  },
+];
+
+export default async function CursosPage() {
+  const media = await Promise.all(COURSES.map((c) => getMedia(c.slot)));
+  const credits = await getCredits(COURSES.map((c) => c.slot));
+
   return (
     <>
       <PageHero
@@ -66,14 +92,9 @@ export default function CursosPage() {
           </div>
 
           <div className="grid gap-5">
-            <InfoCard title="Cursos de bicicleta" href="/cursos/bicicleta">
-              Classes de tècnica de DH, enduro, XC i ciclocròs-gravel. Consulta
-              les tarifes 2026 i els packs de classes.
-            </InfoCard>
-            <InfoCard title="Cursos d'e-bike" href="/cursos/e-bike">
-              Treu el màxim partit de la teva e-bike amb seguretat. Tarifes 2026
-              i packs específics per a bicicleta elèctrica.
-            </InfoCard>
+            {COURSES.map((c, i) => (
+              <ProductCard key={c.title} product={c} media={media[i]} priority={i === 0} />
+            ))}
           </div>
         </div>
 
@@ -91,6 +112,8 @@ export default function CursosPage() {
             </a>
           </p>
         </div>
+
+        <ImageCredits media={credits} />
       </Section>
     </>
   );

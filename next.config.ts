@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "site-824874.mozfiles.com",
       },
+      {
+        // Imatges de producte servides per Wikimedia Commons
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+      },
     ],
   },
   // ATENCIÓ: els redirects necessiten servidor i NO s'apliquen a GitHub Pages.

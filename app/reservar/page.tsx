@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { CtaButton, PageHero, Section } from "@/components/ui";
+import { PageHero, Section } from "@/components/ui";
+import { ImageCredits, ProductCard, type Product } from "@/components/ProductCard";
+import { getCredits, getMedia, type ProductSlot } from "@/lib/media";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,25 +10,40 @@ export const metadata: Metadata = {
     "Reserva el teu forfait de La Sorrera Bike Park: forfait weekend, forfait week i lloguer de material.",
 };
 
-const OPTIONS = [
+const OPTIONS: Array<Product & { slot: ProductSlot }> = [
   {
+    slot: "forfaitWeekend",
+    badge: "Forfait",
     title: "Forfait Weekend",
     desc: "Accés a totes les pistes del bike park durant el cap de setmana i festius.",
+    meta: "Dissabtes, diumenges i festius",
     href: SITE.booking.forfaitWeekend,
+    external: true,
   },
   {
+    slot: "forfaitWeek",
+    badge: "Forfait",
     title: "Forfait Week",
     desc: "Accés al bike park entre setmana, amb les pistes més tranquil·les.",
+    meta: "De dimarts a divendres",
     href: SITE.booking.forfaitWeek,
+    external: true,
   },
   {
+    slot: "lloguer",
+    badge: "Lloguer",
     title: "Lloguer de material",
     desc: "Bicicletes de descens, cascs integrals i proteccions per a totes les mides.",
+    meta: "Bici, casc i proteccions",
     href: SITE.booking.rental,
+    external: true,
   },
 ];
 
-export default function ReservarPage() {
+export default async function ReservarPage() {
+  const media = await Promise.all(OPTIONS.map((o) => getMedia(o.slot)));
+  const credits = await getCredits(OPTIONS.map((o) => o.slot));
+
   return (
     <>
       <PageHero
@@ -37,19 +54,8 @@ export default function ReservarPage() {
 
       <Section>
         <div className="grid gap-5 lg:grid-cols-3">
-          {OPTIONS.map((o) => (
-            <div
-              key={o.title}
-              className="flex flex-col rounded-2xl border border-white/10 bg-surface p-8"
-            >
-              <h2 className="display text-3xl text-white">{o.title}</h2>
-              <p className="mt-3 flex-1 leading-relaxed text-muted">{o.desc}</p>
-              <div className="mt-6">
-                <CtaButton href={o.href} external>
-                  Reservar
-                </CtaButton>
-              </div>
-            </div>
+          {OPTIONS.map((o, i) => (
+            <ProductCard key={o.title} product={o} media={media[i]} priority={i === 0} />
           ))}
         </div>
 
@@ -67,6 +73,8 @@ export default function ReservarPage() {
             . La reserva es tramita a la plataforma de pagament segura del club.
           </p>
         </div>
+
+        <ImageCredits media={credits} />
       </Section>
     </>
   );
